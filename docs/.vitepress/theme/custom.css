@@ -1,0 +1,637 @@
+/* 智路OS 官网主题 · 渐变活力风格 */
+
+:root {
+  --vp-layout-max-width: min(clamp(1248px, 65vw, 1680px), 100vw);
+  --vp-nav-height: 64px;
+
+  --vp-c-brand-1: #6d28d9;
+  --vp-c-brand-2: #7c3aed;
+  --vp-c-brand-3: #4f46e5;
+  --vp-c-brand-soft: rgba(109, 40, 217, 0.1);
+
+  --zl-indigo: #4f46e5;
+  --zl-violet: #6d28d9;
+  --zl-pink: #ec4899;
+  --zl-ink: #1e1b4b;
+  --zl-ink-2: #4c4a6b;
+  --zl-bg: #f6f4ff;
+  --zl-card: #ffffff;
+  --zl-line: #ece9ff;
+  --zl-shadow: 0 11.2px 27.2px rgba(79, 70, 229, 0.12);
+}
+
+:root,
+:root:lang(zh) {
+  --vp-font-family-base: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+body {
+  background: var(--zl-bg);
+  color: var(--zl-ink);
+  font-size: 15.2px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+/* ---------- 导航 ---------- */
+
+.VPNavBar {
+  background: rgba(246, 244, 255, 0.9) !important;
+  backdrop-filter: blur(9.6px);
+}
+
+.VPNavBar .title,
+.VPNavBar .content-body,
+.VPNavBar .content {
+  background: transparent !important;
+}
+
+.VPNavBar .divider,
+.VPNavBar .divider-line {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.VPNavBar:not(.has-sidebar) .wrapper {
+  padding: 0 32px;
+}
+
+.VPNavBar:not(.has-sidebar) .container {
+  max-width: 1184px;
+}
+
+.VPNavBar:not(.has-sidebar) .divider,
+.VPNavBarMenuLink .vpi-arrow-top-right {
+  display: none !important;
+}
+
+.VPNavBarTitle .title {
+  font-size: 20.8px;
+  font-weight: 800;
+  background-image: linear-gradient(90deg, var(--zl-indigo), var(--zl-pink)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent;
+}
+
+.VPNavBarMenu {
+  gap: 32px;
+}
+
+.VPNavBarMenuLink {
+  padding: 0 !important;
+  font-size: 15.2px !important;
+  font-weight: 500 !important;
+  color: var(--zl-ink-2) !important;
+}
+
+.VPNavBarMenuLink:hover,
+.VPNavBarMenuLink.active {
+  color: var(--zl-violet) !important;
+}
+
+.VPNavBarMenuLink.vp-external-link-icon::after {
+  display: none !important;
+}
+
+/* ---------- Hero：铺满首屏 ---------- */
+
+.zl-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - var(--vp-nav-height));
+  padding: 19.2px 0 57.6px;
+  text-align: center;
+  color: #ffffff;
+  background: #4f46e5;
+}
+
+/* 两层柔光各自沿椭圆轨迹绕行，周期 26s / 19s 互不成整数比，
+   叠加后轮廓持续变形、约 8 分钟才重复一次，观感上近似随机。
+   只动 transform，走 GPU 合成，不触发整屏重绘 */
+.zl-hero::before,
+.zl-hero::after {
+  content: '';
+  position: absolute;
+  inset: -35%;
+  z-index: -1;
+}
+
+/* 底层：靛蓝→紫→粉对角渐变，逆时针绕行 */
+.zl-hero::before {
+  background: linear-gradient(
+    135deg,
+    #4f46e5 0%,
+    #7c3aed 30%,
+    #ec4899 62%,
+    #7c3aed 100%
+  );
+  animation: zl-orbit-a 26s linear infinite;
+}
+
+/* 上层：两团柔光，顺时针绕行，与底层交错后边界不断变化 */
+.zl-hero::after {
+  background:
+    radial-gradient(circle at 30% 38%, rgba(236, 72, 153, 0.5) 0%, rgba(236, 72, 153, 0) 36%),
+    radial-gradient(circle at 70% 66%, rgba(99, 102, 241, 0.85) 0%, rgba(99, 102, 241, 0) 50%);
+  animation: zl-orbit-b 19s linear infinite;
+}
+
+@keyframes zl-orbit-a {
+  0% {
+    transform: translate3d(14%, 0, 0);
+  }
+
+  8.33% {
+    transform: translate3d(12.12%, 3.5%, 0);
+  }
+
+  16.67% {
+    transform: translate3d(7%, 6.06%, 0);
+  }
+
+  25% {
+    transform: translate3d(0, 7%, 0);
+  }
+
+  33.33% {
+    transform: translate3d(-7%, 6.06%, 0);
+  }
+
+  41.67% {
+    transform: translate3d(-12.12%, 3.5%, 0);
+  }
+
+  50% {
+    transform: translate3d(-14%, 0, 0);
+  }
+
+  58.33% {
+    transform: translate3d(-12.12%, -3.5%, 0);
+  }
+
+  66.67% {
+    transform: translate3d(-7%, -6.06%, 0);
+  }
+
+  75% {
+    transform: translate3d(0, -7%, 0);
+  }
+
+  83.33% {
+    transform: translate3d(7%, -6.06%, 0);
+  }
+
+  91.67% {
+    transform: translate3d(12.12%, -3.5%, 0);
+  }
+
+  100% {
+    transform: translate3d(14%, 0, 0);
+  }
+}
+
+@keyframes zl-orbit-b {
+  0% {
+    transform: translate3d(-9%, 0, 0);
+  }
+
+  8.33% {
+    transform: translate3d(-7.79%, 6.5%, 0);
+  }
+
+  16.67% {
+    transform: translate3d(-4.5%, 11.26%, 0);
+  }
+
+  25% {
+    transform: translate3d(0, 13%, 0);
+  }
+
+  33.33% {
+    transform: translate3d(4.5%, 11.26%, 0);
+  }
+
+  41.67% {
+    transform: translate3d(7.79%, 6.5%, 0);
+  }
+
+  50% {
+    transform: translate3d(9%, 0, 0);
+  }
+
+  58.33% {
+    transform: translate3d(7.79%, -6.5%, 0);
+  }
+
+  66.67% {
+    transform: translate3d(4.5%, -11.26%, 0);
+  }
+
+  75% {
+    transform: translate3d(0, -13%, 0);
+  }
+
+  83.33% {
+    transform: translate3d(-4.5%, -11.26%, 0);
+  }
+
+  91.67% {
+    transform: translate3d(-7.79%, -6.5%, 0);
+  }
+
+  100% {
+    transform: translate3d(-9%, 0, 0);
+  }
+}
+
+.zl-hero .zl-wrap {
+  width: 100%;
+}
+
+.zl-hero h1 {
+  margin: 0 0 12.8px;
+  font-size: min(67.2px, 9.5vh);
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  line-height: 1.4;
+}
+
+.zl-hero .zl-tagline {
+  margin: 0 0 19.2px;
+  font-size: min(28.8px, 4.2vh);
+  font-weight: 600;
+  opacity: 0.95;
+}
+
+.zl-hero .zl-desc {
+  max-width: 768px;
+  margin: 0 auto min(35.2px, 4vh);
+  font-size: min(16.8px, 2.4vh);
+  opacity: 0.9;
+}
+
+/* flex + gap：换行时上下也有间距，移动端按钮不再贴在一起 */
+.zl-btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 20px;
+}
+
+.zl-btns a {
+  padding: min(12.8px, 1.8vh) 33.6px;
+  border-radius: 799.2px;
+  font-size: min(16px, 2.2vh);
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+    transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.zl-btn-primary {
+  background: #ffffff;
+  color: var(--zl-indigo);
+  font-weight: 700;
+}
+
+.zl-btn-primary:hover {
+  background: #e9e5ff;
+  color: var(--zl-violet);
+  transform: translateY(-1.6px);
+  box-shadow: 0 12.8px 28.8px rgba(0, 0, 0, 0.2);
+}
+
+.zl-btn-ghost {
+  border: 1.6px solid rgba(255, 255, 255, 0.72);
+  color: #ffffff;
+}
+
+.zl-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+  transform: translateY(-1.6px);
+}
+
+/* 向下浏览提示 */
+.zl-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: min(32px, 4vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 41.6px;
+  height: 41.6px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(4.8px);
+  color: #ffffff;
+  animation: zl-bounce 2.4s ease-in-out infinite;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.zl-scroll:hover {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: #ffffff;
+}
+
+.zl-scroll svg {
+  width: 17.6px;
+  height: 17.6px;
+}
+
+@keyframes zl-bounce {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, 7.2px);
+  }
+}
+
+.zl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14.4px;
+  margin-top: min(28.8px, 3.5vh);
+}
+
+.zl-chip {
+  padding: 5.6px 16px;
+  border-radius: 799.2px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 12.8px;
+}
+
+/* ---------- 区块 ---------- */
+
+.zl-wrap {
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.zl-section {
+  padding: 76.8px 0;
+}
+
+.zl-sec-no {
+  font-size: 12.8px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  color: var(--zl-violet);
+}
+
+.zl-section h2,
+.zl-band h2 {
+  margin: 6.4px 0 28.8px;
+  padding: 0;
+  border: 0;
+  font-size: 36.8px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--zl-ink);
+}
+
+.zl-grid {
+  display: grid;
+  gap: 19.2px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.zl-two {
+  display: grid;
+  gap: 19.2px;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 900px) {
+  .zl-grid,
+  .zl-two {
+    grid-template-columns: 1fr;
+  }
+
+  .zl-hero h1 {
+    font-size: 41.6px;
+  }
+}
+
+.zl-card {
+  padding: 25.6px 28.8px;
+  border-radius: 17.6px;
+  background: var(--zl-card);
+  box-shadow: var(--zl-shadow);
+  transition: transform 0.2s ease;
+}
+
+.zl-card:hover {
+  transform: translateY(-3.2px);
+}
+
+.zl-card h3 {
+  margin: 0 0 9.6px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--zl-violet);
+}
+
+.zl-card p {
+  margin: 0;
+  font-size: 15.2px;
+  color: var(--zl-ink-2);
+}
+
+a.zl-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- 四个区块的入场动效（脚本生效时启用） ---------- */
+
+.zl-anim .zl-section,
+.zl-anim .zl-band {
+  opacity: 0;
+  transform: translateY(28.8px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.zl-anim .zl-section.is-visible,
+.zl-anim .zl-band.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.zl-anim .is-visible .zl-card {
+  animation: zl-rise 0.6s ease backwards;
+}
+
+.zl-anim .is-visible .zl-card:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.zl-anim .is-visible .zl-card:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.zl-anim .is-visible .zl-card:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.zl-anim .is-visible .zl-card:nth-child(5) {
+  animation-delay: 0.32s;
+}
+
+.zl-anim .is-visible .zl-card:nth-child(6) {
+  animation-delay: 0.4s;
+}
+
+.zl-anim .is-visible .zl-arch {
+  animation: zl-rise 0.8s ease 0.12s backwards;
+}
+
+@keyframes zl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(19.2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 架构区 ---------- */
+
+.zl-band {
+  padding: 76.8px 0;
+  color: #ffffff;
+  background: linear-gradient(135deg, #312e81, #4c1d95);
+}
+
+.zl-band .zl-sec-no,
+.zl-band h2 {
+  color: #ffffff;
+}
+
+.zl-arch {
+  padding: 16px;
+  border-radius: 17.6px;
+  background: #ffffff;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+.zl-arch img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- 版本表与页脚 ---------- */
+
+.zl-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.zl-table td {
+  padding: 11.2px 0;
+  border-bottom: 0.8px solid var(--zl-line);
+  font-size: 15.2px;
+  color: var(--zl-ink);
+}
+
+.zl-table td:last-child {
+  text-align: right;
+  font-weight: 700;
+  color: var(--zl-violet);
+}
+
+.zl-foot {
+  padding: 35.2px 0 51.2px;
+  text-align: center;
+  font-size: 13.6px;
+  color: var(--zl-ink-2);
+}
+
+/* ---------- 文档页：目录在左，正文自适应 Mac / 大屏 ---------- */
+
+:root {
+  --vp-sidebar-width: 240px;
+}
+
+.VPDocAside .outline-link {
+  font-size: 12.8px;
+}
+
+/* 去掉 sidebar 后默认容器只有 992/1104px，放开到与整站同宽。
+   VPDoc.vue 用的是 scoped style，规则带 [data-v-*]，特异性更高，这里必须 !important */
+.VPDoc:not(.has-sidebar) .container {
+  max-width: min(clamp(1248px, 65vw, 1680px), 100%) !important;
+}
+
+.VPDoc:not(.has-sidebar) .content {
+  max-width: none !important;
+}
+
+.VPDoc .content-container {
+  max-width: clamp(576px, 46vw, 1100px) !important;
+}
+
+.vp-doc {
+  font-size: 14.4px;
+  line-height: 1.78;
+}
+
+.vp-doc h1 {
+  font-size: 27.2px;
+}
+
+.vp-doc h2 {
+  font-size: 21.6px;
+  padding-top: 22.4px;
+}
+
+.vp-doc h3 {
+  font-size: 16.8px;
+}
+
+.vp-doc th,
+.vp-doc td {
+  font-size: 12.8px;
+  padding: 8.8px 12.8px;
+}
+
+.vp-doc pre {
+  font-size: 12.4px;
+}
+
+/* ---------- 无障碍：系统开启"减少动态效果"时停掉循环动画与入场动效 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .zl-hero::before,
+  .zl-hero::after,
+  .zl-scroll {
+    animation: none;
+  }
+
+  .zl-anim .zl-section,
+  .zl-anim .zl-band {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .zl-anim .is-visible .zl-card,
+  .zl-anim .is-visible .zl-arch {
+    animation: none;
+  }
+}
